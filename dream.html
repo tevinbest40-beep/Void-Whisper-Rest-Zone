@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Dream | Void Whisper</title>
+
+<style>
+
+body{
+margin:0;
+background:radial-gradient(circle,#1b0033,#050505);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial,sans-serif;
+color:white;
+flex-direction:column;
+}
+
+h1{
+font-size:40px;
+text-shadow:0 0 20px #b84dff;
+}
+
+p{
+font-size:22px;
+color:#ddd;
+margin-top:20px;
+text-align:center;
+padding:20px;
+max-width:700px;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white;
+animation:floatStar linear infinite,
+twinkle 2s infinite alternate;
+}
+
+@keyframes floatStar{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-120px);
+}
+
+}
+
+@keyframes twinkle{
+
+from{
+opacity:.2;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+button{
+margin-top:40px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#b84dff;
+color:white;
+font-size:18px;
+box-shadow:0 0 20px #b84dff;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌌 Dream</h1>
+
+<p>
+Close your eyes for a moment...
+Imagine floating through endless stars,
+where nothing can reach you except peace.
+</p>
+
+<button onclick="location.href='index.html'">
+Return to the Void
+</button>
+
+<script>
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.width=Math.random()*4+"px";
+star.style.height=star.style.width;
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDuration =
+(Math.random()*20+15)+"s, "+
+(Math.random()*3+1)+"s";
+
+document.body.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Void Whisper Music</title>
+
+<style>
+body{
+margin:0;
+background:#050505;
+color:white;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.player{
+width:90%;
+max-width:400px;
+background:#111;
+border:2px solid #b84dff;
+border-radius:20px;
+padding:25px;
+text-align:center;
+box-shadow:0 0 30px #b84dff;
+}
+
+h1{
+color:#b84dff;
+}
+
+button{
+margin:10px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#b84dff;
+color:white;
+cursor:pointer;
+}
+
+#songName{
+margin:20px 0;
+font-size:18px;
+#playlist{
+margin-top:20px;
+display:flex;
+flex-direction:column;
+gap:10px;
+max-height:250px;
+overflow-y:auto;
+}
+
+.song{
+background:#1a1a1a;
+border:1px solid #b84dff;
+color:white;
+padding:12px;
+border-radius:12px;
+text-align:left;
+}
+
+.song:hover{
+background:#b84dff;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="player">
+
+<h1>🎵 Void Music</h1>
+<h1>🎵 Void Music</h1>
+
+<h2 id="nowPlaying">Now Playing: Nothing</h2>
+
+<h3>Playlist</h3>
+<h3>Playlist</h3>
+
+<div id="playlist">
+
+<button class="song">Hello World</button>
+<button class="song">Diamond Heart</button>
+<button class="song">If I Don't Laugh I'll Cry</button>
+<button class="song">Cooped Up</button>
+<button class="song">What A Beautiful Name</button>
+<button class="song">See You Again</button>
+<button class="song">Changes</button>
+
+</div>
+
+<audio id="audio" controls>
+<div class="controls">
+    <button id="prev">⏮ Previous</button>
+    <button id="next">Next ⏭</button>
+</div>
+<source src="sounds/Alan_Walker_&_Torine_-_Hello_World_(Official_Music_Video)(480p).mp3" type="audio/mpeg">
+</audio>
+
+<br><br>
+
+<a href="index.html">
+<button>⬅ Back</button>
+</a>
+
+</div>
+<script>
+const audio = document.getElementById("audio");
+const buttons = document.querySelectorAll(".song");
+const nowPlaying = document.getElementById("nowPlaying");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+
+const songs = [
+  { title: "Hello World", file: "sounds/hello.mp3" },
+  { title: "Diamond Heart", file: "sounds/diamond.mp3" },
+  { title: "If I Don't Laugh I'll Cry", file: "sounds/laugh.mp3" },
+  { title: "Cooped Up", file: "sounds/coopedup.mp3" },
+  { title: "What A Beautiful Name", file: "sounds/beautifulname.mp3" },
+  { title: "See You Again", file: "sounds/seeyouagain.mp3" },
+  { title: "Changes", file: "sounds/changes.mp3" }
+];
+
+let currentSong = 0;
+
+function playSong(index) {
+  currentSong = index;
+  audio.src = songs[index].file;
+  audio.play();
+  nowPlaying.textContent = "🎵 Now Playing: " + songs[index].title;
+}
+
+buttons.forEach((button, index) => {
+  button.onclick = () => playSong(index);
+});
+
+prev.onclick = () => {
+  currentSong--;
+  if (currentSong < 0) currentSong = songs.length - 1;
+  playSong(currentSong);
+};
+
+next.onclick = () => {
+  currentSong++;
+  if (currentSong >= songs.length) currentSong = 0;
+  playSong(currentSong);
+};
+</script>
+</body>
+</html>
+

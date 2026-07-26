@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Void Whisper</title>
+
+<style>
+body{
+margin:0;
+background:#050505;
+color:white;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+#quote{
+font-size:28px;
+max-width:700px;
+color:#d8b4ff;
+text-shadow:0 0 20px #b84dff;
+margin-bottom:40px;
+}
+
+button{
+padding:14px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#b84dff;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px #b84dff;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<h1>💭 Void Whisper</h1>
+
+<p id="quote">
+Tap the button to hear a whisper...
+</p>
+
+<button id="next">
+Next Whisper
+</button>
+
+<script>
+const whispers = [
+"You don't have to carry everything today.",
+"Your heart deserves rest too.",
+"The stars still shine, even when you can't see them.",
+"It's okay to slow down.",
+"Tomorrow is another chance.",
+"You are allowed to breathe.",
+"Peace begins with one deep breath."
+];
+
+const quote = document.getElementById("quote");
+const next = document.getElementById("next");
+
+function typeWriter(text){
+    quote.textContent="";
+    let i = 0;
+
+    const typing = setInterval(() => {
+        quote.textContent += text.charAt(i);
+        i++;
+
+        if(i >= text.length){
+            clearInterval(typing);
+        }
+    },40);
+}
+
+next.onclick = () => {
+    const random = Math.floor(Math.random()*whispers.length);
+    typeWriter(whispers[random]);
+};
+
+// Show one whisper automatically when the page opens
+typeWriter(whispers[0]);
+</script>
+
+</body>
+</html>

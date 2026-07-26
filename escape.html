@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape | Void Whisper</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:#050505;
+font-family:Arial,sans-serif;
+color:white;
+text-align:center;
+}
+
+h1{
+font-size:40px;
+color:#b84dff;
+text-shadow:0 0 20px #b84dff;
+}
+
+p{
+font-size:22px;
+max-width:700px;
+padding:20px;
+line-height:1.6;
+color:#ddd;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#b84dff;
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px #b84dff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚪 Escape</h1>
+
+<p id="message">
+Take a break from the noise.
+You don't have to solve everything right now.
+Stay here for a while.
+</p>
+
+<button onclick="newMessage()">
+Another Escape
+</button>
+
+<script>
+const messages=[
+"Take a break from the noise.",
+"Rest is not weakness.",
+"The world can wait five minutes.",
+"You've survived every difficult day so far.",
+"Silence is sometimes the best answer.",
+"It's okay to step away for a moment.",
+"You deserve peace."
+];
+
+function newMessage(){
+const random=Math.floor(Math.random()*messages.length);
+document.getElementById("message").textContent=messages[random];
+}
+</script>
+
+</body>
+</html>

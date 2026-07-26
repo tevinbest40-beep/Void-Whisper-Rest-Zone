@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breathe | Void Whisper</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+body{
+background:#050505;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+overflow:hidden;
+}
+
+.orb{
+width:180px;
+height:180px;
+border-radius:50%;
+background:#8a2be2;
+box-shadow:
+0 0 30px #8a2be2,
+0 0 60px #b84dff,
+0 0 120px #b84dff;
+animation:breathe 8s infinite;
+}
+
+@keyframes breathe{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.4);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+h2{
+margin-top:40px;
+font-size:30px;
+color:white;
+text-shadow:0 0 20px #b84dff;
+#timer{
+margin-top:15px;
+font-size:50px;
+color:#b84dff;
+text-shadow:0 0 15px #b84dff;
+}
+
+.back-btn{
+margin-top:40px;
+padding:12px 25px;
+border:2px solid #b84dff;
+border-radius:30px;
+color:white;
+text-decoration:none;
+box-shadow:0 0 15px #b84dff;
+transition:.3s;
+}
+
+.back-btn:hover{
+background:#b84dff;
+color:#050505;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="orb"></div>
+<h2 id="text">Breathe In</h2>
+
+<p id="timer">4</p>
+
+<a href="index.html" class="back-btn">← Return to the Void</a>
+
+<script>
+const text = document.getElementById("text");
+const timer = document.getElementById("timer");
+
+const phases = [
+  { text: "Breathe In", time: 4 },
+  { text: "Hold", time: 4 },
+  { text: "Breathe Out", time: 6 }
+];
+
+let phase = 0;
+let count = phases[0].time;
+
+text.textContent = phases[0].text;
+timer.textContent = count;
+
+setInterval(() => {
+  count--;
+
+  if (count <= 0) {
+    phase = (phase + 1) % phases.length;
+    text.textContent = phases[phase].text;
+    count = phases[phase].time;
+  }
+
+  timer.textContent = count;
+}, 1000);
+</script>
+
+</body>
+</html>
